@@ -1,0 +1,887 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPERATION 2027 | CLASSIFIED</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Special+Elite&display=swap');
+
+:root {
+  --red:#b51f25;
+  --bg:#090909;
+  --paper:#c9c1b1;
+  --text:#d0cec8;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Mono',monospace;
+}
+
+body:after {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.08;
+  background:repeating-linear-gradient(
+    0deg,transparent 0 3px,#fff 4px,transparent 5px
+  );
+  z-index:10;
+}
+
+button { font-family:inherit; }
+
+header {
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#080808;
+  border-bottom:1px solid #444;
+  padding:15px 4%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.brand {
+  font-size:11px;
+  letter-spacing:2px;
+  color:#aaa;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.seal {
+  border:2px solid var(--red);
+  color:var(--red);
+  border-radius:50%;
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+}
+
+nav {
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+}
+
+nav button {
+  background:none;
+  border:0;
+  color:#888;
+  font-size:10px;
+  letter-spacing:1px;
+  cursor:pointer;
+  padding:9px 0;
+}
+
+nav button.active,
+nav button:hover {
+  color:var(--red);
+  border-bottom:2px solid var(--red);
+}
+
+.file-no {
+  font-size:10px;
+  color:#777;
+}
+
+main {
+  max-width:1150px;
+  margin:auto;
+  padding:50px 5%;
+}
+
+.page {
+  display:none;
+  animation:appear .5s ease;
+}
+
+.page.active { display:block; }
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:none; }
+}
+
+.stamp {
+  display:inline-block;
+  border:3px solid var(--red);
+  color:var(--red);
+  padding:7px 15px;
+  font-family:'Special Elite',serif;
+  font-size:35px;
+  transform:rotate(-4deg);
+  margin:15px 0 30px;
+}
+
+h1,h2,h3 {
+  font-family:'Special Elite',serif;
+  font-weight:400;
+}
+
+h1 {
+  font-size:clamp(48px,8vw,90px);
+  letter-spacing:10px;
+  margin:10px 0;
+}
+
+h2 { font-size:clamp(32px,5vw,52px); }
+
+.hero {
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:45px;
+  align-items:center;
+  min-height:550px;
+}
+
+.kicker {
+  color:#777;
+  font-size:11px;
+  letter-spacing:4px;
+  border-bottom:1px solid #444;
+  padding-bottom:18px;
+}
+
+.box {
+  border:1px solid #555;
+  padding:22px;
+  margin:25px 0;
+  line-height:1.9;
+  color:#aaa;
+  font-size:13px;
+}
+
+.red { color:var(--red); }
+
+.action {
+  border:1px solid var(--red);
+  background:transparent;
+  color:var(--red);
+  padding:15px 23px;
+  letter-spacing:2px;
+  font-size:12px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.action:hover {
+  background:var(--red);
+  color:black;
+}
+
+.paper {
+  background:var(--paper);
+  color:#171615;
+  padding:25px;
+  transform:rotate(2deg);
+  font-family:'Special Elite',serif;
+  max-width:300px;
+  margin:auto;
+  box-shadow:7px 10px 25px #000;
+}
+
+.paper p { line-height:1.8; }
+
+.warning {
+  color:#777;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:25px;
+}
+
+.subtitle {
+  color:#888;
+  line-height:1.9;
+  max-width:750px;
+  font-size:13px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+  margin-top:30px;
+}
+
+.card {
+  border:1px solid #444;
+  padding:22px;
+  background:#101010;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.card:hover {
+  border-color:var(--red);
+  transform:translateY(-3px);
+}
+
+.tag {
+  color:var(--red);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.card h3 { font-size:24px; }
+
+.card p {
+  color:#888;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.detail {
+  display:none;
+  background:#111;
+  border-left:3px solid var(--red);
+  padding:22px;
+  margin-top:20px;
+  line-height:2;
+  color:#bbb;
+  font-size:13px;
+}
+
+.detail.show { display:block; }
+
+.note {
+  border:1px dashed #555;
+  padding:25px;
+  margin-top:25px;
+  line-height:2;
+  color:#aaa;
+}
+
+.center {
+  text-align:center;
+  padding:65px 10px;
+}
+
+.center p {
+  max-width:680px;
+  margin:20px auto;
+  color:#aaa;
+  line-height:2;
+  font-size:14px;
+}
+
+.final-line {
+  font-family:'Special Elite',serif;
+  font-size:clamp(21px,4vw,30px);
+  margin-top:45px!important;
+}
+
+footer {
+  border-top:1px solid #444;
+  padding:20px 4%;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  font-size:10px;
+  color:#777;
+  letter-spacing:1px;
+}
+
+/* INTRO SCREEN */
+
+#intro {
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#080808;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:25px;
+  text-align:center;
+}
+
+.intro-content {
+  max-width:550px;
+  width:100%;
+}
+
+.terminal {
+  text-align:left;
+  color:#888;
+  font-size:12px;
+  line-height:2.2;
+  border:1px solid #333;
+  padding:20px;
+  margin:30px 0;
+}
+
+.terminal span { color:var(--red); }
+
+.intro-title {
+  font-size:clamp(35px,7vw,65px);
+  letter-spacing:5px;
+}
+
+#enterBtn { display:none; }
+
+@media(max-width:750px) {
+  header {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .hero { grid-template-columns:1fr; }
+
+  .grid { grid-template-columns:1fr; }
+
+  .file-no { display:none; }
+
+  nav { gap:14px; }
+
+  nav button { font-size:9px; }
+
+  main { padding-top:30px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CLASSIFIED SYSTEM INTRO -->
+
+<div id="intro">
+
+  <div class="intro-content">
+
+    <div class="tag">SECURE GOVERNMENT NETWORK</div>
+
+    <h1 class="intro-title">SYSTEM<br>INITIALISATION</h1>
+
+    <div class="terminal" id="terminal">
+      <div>> Establishing secure connection...</div>
+      <div>> Verifying credentials...</div>
+      <div>> Loading classified assignment...</div>
+      <div>> <span>ACCESS GRANTED.</span></div>
+    </div>
+
+    <p style="color:#777;font-size:11px;letter-spacing:2px">
+      CONFIDENTIAL INFORMATION AHEAD
+    </p>
+
+    <button class="action" id="enterBtn">
+      ACCESS FILE →
+    </button>
+
+  </div>
+
+</div>
+
+
+<header>
+
+  <div class="brand">
+    <div class="seal">◎</div>
+    <div>
+      INTERNATIONAL<br>
+      SECRET OPERATIONS
+    </div>
+  </div>
+
+  <nav>
+    <button class="active" data-page="home">HOME</button>
+    <button data-page="investigate">INVESTIGATE</button>
+    <button data-page="discover">DISCOVER</button>
+    <button data-page="surprises">SURPRISES</button>
+    <button data-page="reveal">THE REVEAL</button>
+    <button data-page="final">FINAL MESSAGE</button>
+  </nav>
+
+  <div class="file-no">FILE: D-2027-01</div>
+
+</header>
+
+
+<main>
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+  <div class="hero">
+
+    <div>
+
+      <div class="stamp">CLASSIFIED</div>
+
+      <h1>OPERATION<br>2027</h1>
+
+      <div class="kicker">
+        A NEW YEAR. A NEW MISSION.
+      </div>
+
+      <div class="box">
+
+        SUBJECT: <strong class="red">DEBORAH</strong>
+
+        <hr style="border:0;border-top:1px solid #444;margin:15px 0">
+
+        ASSIGNMENT: A confidential investigation has been opened.
+
+        <br><br>
+
+        OBJECTIVE: Determine why a particular individual
+        has been marked as a person of interest.
+
+        <br><br>
+
+        STATUS: Investigation in progress.
+
+      </div>
+
+      <button class="action" onclick="showPage('investigate')">
+        ACCEPT ASSIGNMENT →
+      </button>
+
+      <div class="warning">
+        ⚠ UNAUTHORISED ACCESS PROHIBITED ⚠
+      </div>
+
+    </div>
+
+    <div class="paper">
+
+      <h3>INTERNAL MEMO</h3>
+
+      <p>
+        The following investigation has been marked
+        as a matter of personal importance.
+      </p>
+
+      <p>
+        All findings must be documented.
+      </p>
+
+      <p style="text-align:center;font-size:28px">◎</p>
+
+      <small>RESTRICTED ACCESS</small>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- INVESTIGATION -->
+
+<section class="page" id="investigate">
+
+  <div class="stamp">EVIDENCE LOG</div>
+
+  <h2>Investigation files</h2>
+
+  <p class="subtitle">
+    Preliminary findings have been gathered.
+    The subject's identity and circumstances
+    are currently under investigation.
+  </p>
+
+  <div class="grid">
+
+    <div class="card" onclick="toggle('f1')">
+      <div class="tag">FILE 001 / SUBJECT PROFILE</div>
+      <h3>Who is Deborah?</h3>
+      <p>View subject information →</p>
+    </div>
+
+    <div class="card" onclick="toggle('f2')">
+      <div class="tag">FILE 002 / OBSERVATIONS</div>
+      <h3>Notable findings</h3>
+      <p>Review collected observations →</p>
+    </div>
+
+    <div class="card" onclick="toggle('f3')">
+      <div class="tag">FILE 003 / HISTORY</div>
+      <h3>Previous records</h3>
+      <p>Examine the available records →</p>
+    </div>
+
+    <div class="card" onclick="toggle('f4')">
+      <div class="tag">FILE 004 / RESTRICTED</div>
+      <h3>Agent's statement</h3>
+      <p>Read the confidential statement →</p>
+    </div>
+
+    <div class="card" onclick="toggle('f5')">
+      <div class="tag">FILE 005 / UNAUTHORISED TITLE</div>
+      <h3>The wife allegation</h3>
+      <p>Review the disputed appointment →</p>
+    </div>
+
+    <div class="card" onclick="toggle('f6')">
+      <div class="tag">FILE 006 / PATIENCE RECORD</div>
+      <h3>Exceptional tolerance</h3>
+      <p>View the agent's appreciation →</p>
+    </div>
+
+    <div class="card" onclick="toggle('f7')">
+      <div class="tag">FILE 007 / FUTURE ACTIVITY</div>
+      <h3>Not the last operation</h3>
+      <p>Inspect the 2027 forecast →</p>
+    </div>
+
+  </div>
+
+  <div class="detail" id="f1">
+    SUBJECT NAME: DEBORAH<br>
+    CLASSIFICATION: PERSON OF INTEREST<br>
+    STATUS: HIGHLY UNUSUAL<br><br>
+    Preliminary assessment indicates that this
+    individual has made a significant impression
+    on the assigned investigator.
+  </div>
+
+  <div class="detail" id="f2">
+    OBSERVATION 01: Subject possesses an unusual
+    ability to make ordinary conversations memorable.<br><br>
+    OBSERVATION 02: Subject has been associated
+    with several interesting incidents.<br><br>
+    OBSERVATION 03: Investigator appears personally invested.
+  </div>
+
+  <div class="detail" id="f3">
+    HISTORICAL RECORDS: Multiple interactions
+    have been documented.<br><br>
+    Certain events appear to have left a lasting
+    impression on the investigator.<br><br>
+    Further investigation is recommended.
+  </div>
+
+  <div class="detail" id="f4">
+    CONFIDENTIAL STATEMENT:<br><br>
+    This investigation was not initiated
+    by an ordinary government department.<br><br>
+    The investigator has requested that their
+    identity remain undisclosed until the final stage.
+  </div>
+
+  <div class="detail" id="f5">
+    CASE: THE WIFE ALLEGATION<br><br>
+    The agent has repeatedly referred to the subject
+    as "my wife" without presenting any official appointment letter.<br><br>
+    SUBJECT'S RESPONSE: "Who gave you the title?"<br><br>
+    INVESTIGATOR'S NOTE: The question remains unanswered.
+    The agent, however, appears unwilling to relinquish the title.
+  </div>
+
+  <div class="detail" id="f6">
+    APPRECIATION RECORD:<br><br>
+    The agent wishes to formally thank Deborah for
+    putting up with him, including the jokes, the stubbornness,
+    and the occasional excess confidence.<br><br>
+    CONCLUSION: Your patience is noticed, appreciated,
+    and definitely does not go unrecognised. Thank you for putting up with me. 😂
+  </div>
+
+  <div class="detail" id="f7">
+    2027 ACTIVITY FORECAST:<br><br>
+    The agent has issued the following notice:<br><br>
+    "You haven't seen the last of me."<br><br>
+    STATUS: Further appearances, random messages,
+    questionable wife-title claims, and new memories
+    are expected throughout the year.<br><br>
+    CASE REMAINS OPEN.
+  </div>
+
+  <button class="action" style="margin-top:30px"
+    onclick="showPage('discover')">
+    CONTINUE INVESTIGATION →
+  </button>
+
+</section>
+
+
+<!-- DISCOVER -->
+
+<section class="page" id="discover">
+
+  <div class="stamp">NEW FINDINGS</div>
+
+  <h2>Something doesn't add up.</h2>
+
+  <p class="subtitle">
+    After reviewing the evidence, investigators
+    have discovered certain inconsistencies.
+  </p>
+
+  <div class="note">
+
+    <span class="red">DISCOVERY 001</span>
+
+    <br><br>
+
+    The person conducting this investigation
+    appears to know the subject personally.
+
+    <br><br>
+
+    <span class="red">DISCOVERY 002</span>
+
+    <br><br>
+
+    The investigator has repeatedly refused
+    to disclose their identity.
+
+    <br><br>
+
+    <span class="red">DISCOVERY 003</span>
+
+    <br><br>
+
+    A handwritten note was discovered
+    among the classified documents:
+
+    <br><br>
+
+    <em>"Some people are worth making
+    an entire operation for."</em>
+
+  </div>
+
+  <button class="action" style="margin-top:30px"
+    onclick="showPage('surprises')">
+    EXAMINE SEALED DOCUMENTS →
+  </button>
+
+</section>
+
+
+<!-- SURPRISES -->
+
+<section class="page" id="surprises">
+
+  <div class="stamp">SEALED DOCUMENTS</div>
+
+  <h2>Restricted material</h2>
+
+  <p class="subtitle">
+    Two sealed documents have been recovered.
+    Authorisation is required to access their contents.
+  </p>
+
+  <div class="grid">
+
+    <div class="card" onclick="toggle('s1')">
+      <div class="tag">ENVELOPE A / PRIVATE</div>
+      <h3>Personal correspondence</h3>
+      <p>Unseal document →</p>
+    </div>
+
+    <div class="card" onclick="toggle('s2')">
+      <div class="tag">ENVELOPE B / CONFIDENTIAL</div>
+      <h3>Final clue</h3>
+      <p>Unseal document →</p>
+    </div>
+
+  </div>
+
+  <div class="detail" id="s1">
+    TO THE SUBJECT:<br><br>
+    You may not realise how much difference
+    your presence can make in someone's day.
+    Sometimes, a simple conversation or a random
+    moment becomes something worth remembering.<br><br>
+    This document is a reminder that you are appreciated.
+  </div>
+
+  <div class="detail" id="s2">
+    FINAL INVESTIGATION UPDATE:<br><br>
+    The identity of the investigator has finally
+    been recovered from the classified records.<br><br>
+    AUTHORISED NAME: DANIEL<br><br>
+    Proceed to the final disclosure.
+  </div>
+
+  <button class="action" style="margin-top:30px"
+    onclick="showPage('reveal')">
+    PROCEED TO FINAL DISCLOSURE →
+  </button>
+
+</section>
+
+
+<!-- AGENT REVEAL -->
+
+<section class="page" id="reveal">
+
+  <div class="center">
+
+    <div class="stamp">DECLASSIFIED</div>
+
+    <div class="tag">IDENTITY CONFIRMATION COMPLETE</div>
+
+    <h2>THE INVESTIGATOR<br>HAS BEEN IDENTIFIED.</h2>
+
+    <div class="box" style="max-width:500px;margin:35px auto">
+
+      AGENT NAME:
+
+      <h1 style="font-size:55px;letter-spacing:4px">
+        DANIEL
+      </h1>
+
+      STATUS: CONFIRMED
+
+      <br><br>
+
+      OPERATION: 2027
+
+      <br><br>
+
+      MOTIVE: Making sure Deborah starts
+      the new year with a smile.
+
+    </div>
+
+    <p>
+      Investigation complete.<br>
+      The agent was never a stranger.
+    </p>
+
+    <button class="action" onclick="showPage('final')">
+      OPEN FINAL MESSAGE →
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- FINAL MESSAGE -->
+
+<section class="page" id="final">
+
+  <div class="center">
+
+    <div class="stamp">FINAL REPORT</div>
+
+    <h2>Dear Deborah,</h2>
+
+    <p>
+      A new year means new opportunities,
+      new memories and countless reasons to smile.
+
+      I hope 2027 brings you happiness,
+      growth, unexpected blessings and moments
+      that remind you how special life can be.
+    </p>
+
+    <p>
+      Thank you for being part of my story.
+      I hope this year gives you beautiful
+      reasons to look forward to every new day.
+
+      Whatever 2027 brings, I hope it treats you kindly.
+    </p>
+
+    <p>
+      And genuinely, thank you for putting up with me.
+      I know I can be a handful sometimes, but I appreciate
+      your patience more than I probably say. Also, just so
+      we're clear, you haven't seen the last of me. 😂
+    </p>
+
+    <h2 class="red">HAPPY NEW YEAR. ♡</h2>
+
+    <p style="font-size:11px;letter-spacing:2px">
+      CASE STATUS: CLOSED
+    </p>
+
+    <p class="final-line">
+      let me talk to my wife 😭
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<footer>
+  <span>OPERATION 2027 | CONFIDENTIAL</span>
+  <span>FILE D-2027-01</span>
+</footer>
+
+
+<script>
+
+// INTRO SCREEN
+
+const enterBtn = document.getElementById('enterBtn');
+
+setTimeout(() => {
+  enterBtn.style.display = 'inline-block';
+}, 2200);
+
+enterBtn.addEventListener('click', () => {
+  document.getElementById('intro').style.display = 'none';
+});
+
+
+// NAVIGATION
+
+function showPage(id) {
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(button => {
+    button.classList.toggle(
+      'active',
+      button.dataset.page === id
+    );
+  });
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
+}
+
+
+// NAV BUTTONS
+
+document.querySelectorAll('nav button').forEach(button => {
+
+  button.addEventListener('click', () => {
+    showPage(button.dataset.page);
+  });
+
+});
+
+
+// OPEN AND CLOSE FILES
+
+function toggle(id) {
+  document.getElementById(id).classList.toggle('show');
+}
+
+</script>
+
+</body>
+</html>
